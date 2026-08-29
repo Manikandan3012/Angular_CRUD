@@ -1,0 +1,32 @@
+# =========================
+# Angular Frontend
+# =========================
+employee-crud/node_modules/
+employee-crud/dist/
+employee-crud/.angular/
+employee-crud/.env
+employee-crud/.env.*
+
+
+# =========================
+# ASP.NET Core Backend
+# =========================
+EmployeeCrud/bin/
+EmployeeCrud/obj/
+EmployeeCrud/.vs/
+EmployeeCrud/.env
+
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.user
+*.suo
+
+
+# =========================
+# Operating System
+# =========================
+.DS_Store
+Thumbs.db
