@@ -1,72 +1,137 @@
-<div class="container">
+<div class="employee-form">
 
-  <h1>
+  <h2>
     {{ isEditMode ? 'Edit Employee' : 'Add Employee' }}
-  </h1>
+  </h2>
 
-  <form (ngSubmit)="saveEmployee()">
+  <!-- Loading -->
+  <div *ngIf="loading()">
 
-    <div class="form-group">
+    Loading employee...
+
+  </div>
+
+
+  <!-- Form -->
+  <form
+    *ngIf="!loading()"
+    (ngSubmit)="saveEmployee()"
+  >
+
+    <!-- ID -->
+    <div>
+
+      <label>Id</label>
+
+      <input
+        type="number"
+        [ngModel]="employee().id"
+        (ngModelChange)="employee.set({
+          ...employee(),
+          id: $event
+        })"
+        name="id"
+        [disabled]="isEditMode"
+      />
+
+    </div>
+
+
+    <!-- Name -->
+    <div>
 
       <label>Name</label>
 
       <input
         type="text"
+        [ngModel]="employee().name"
+        (ngModelChange)="employee.set({
+          ...employee(),
+          name: $event
+        })"
         name="name"
-        [(ngModel)]="employee.name"
         required
       />
 
     </div>
 
-    <div class="form-group">
+
+    <!-- Email -->
+    <div>
 
       <label>Email</label>
 
       <input
         type="email"
+        [ngModel]="employee().email"
+        (ngModelChange)="employee.set({
+          ...employee(),
+          email: $event
+        })"
         name="email"
-        [(ngModel)]="employee.email"
         required
       />
 
     </div>
 
-    <div class="form-group">
+
+    <!-- Department -->
+    <div>
 
       <label>Department</label>
 
       <input
         type="text"
+        [ngModel]="employee().department"
+        (ngModelChange)="employee.set({
+          ...employee(),
+          department: $event
+        })"
         name="department"
-        [(ngModel)]="employee.department"
         required
       />
 
     </div>
 
-    <div class="form-group">
+
+    <!-- Salary -->
+    <div>
 
       <label>Salary</label>
 
       <input
         type="number"
+        [ngModel]="employee().salary"
+        (ngModelChange)="employee.set({
+          ...employee(),
+          salary: $event
+        })"
         name="salary"
-        [(ngModel)]="employee.salary"
         required
       />
 
     </div>
 
-    <button type="submit" class="save-btn">
-      {{ isEditMode ? 'Update' : 'Save' }}
+
+    <br>
+
+
+    <!-- Buttons -->
+
+    <button type="submit">
+
+      {{ isEditMode ? 'Update Employee' : 'Add Employee' }}
+
     </button>
+
 
     <button
       type="button"
-      class="cancel-btn"
-      (click)="cancel()">
+      (click)="cancel()"
+    >
+
       Cancel
+
     </button>
 
   </form>
